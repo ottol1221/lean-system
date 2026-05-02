@@ -1,0 +1,16 @@
+services:
+  learn-system:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: learn-system
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./database:/app/database
+      - ./data:/app/data
+      - ./.env:/app/.env:ro
+      - ./dump.sql:/app/dump.sql:ro
+    environment:
+      - TZ=Asia/Shanghai

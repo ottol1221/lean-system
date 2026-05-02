@@ -1,0 +1,18 @@
+# 服务器专用：挂载已有文件，跳过前端构建
+services:
+  learn-system:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: learn-system
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./database:/app/database
+      - ./frontend/dist:/app/frontend/dist
+      - ./data:/app/data
+      - ./.env:/app/.env:ro
+      - ./dump.sql:/app/dump.sql:ro
+    environment:
+      - TZ=Asia/Shanghai

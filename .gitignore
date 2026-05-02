@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Node
+frontend/node_modules/
+
+# Database (too large, not for version control)
+database/
+dump.sql
+*.db
+
+# Exam data (too large, not for version control)
+data/
+
+# Secrets
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and runtime
+logs/
+pids/
+*.log
+
+# Build artifacts
+frontend/dist/
+
+# Docker (keep files, ignore build context)
+.learn-system-new.zip
